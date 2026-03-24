@@ -1,0 +1,18 @@
+DROP TABLE IF EXISTS myTable;
+
+CREATE TABLE myTable (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  name TEXT,
+  numberrange INTEGER,
+  email TEXT,
+  country TEXT,
+  phone TEXT
+);
+
+INSERT INTO myTable (name, numberrange, email, country, phone)
+VALUES
+  ("Debra Gillespie", 8, "auctor.non@google.ca", "Netherlands", "(631) 753-8530"),
+  ("Dolan French", 5, "enim@hotmail.couk", "France", "1-467-257-5571"),
+  ("Gareth Tillman", 0, "euismod.in.dolor@icloud.ca", "New Zealand", "1-720-896-5381"),
+  ("Audra Hansen", 2, "eros@yahoo.ca", "Germany", "1-841-469-9258"),
+  ("Calista Grimes", 9, "vitae.velit@aol.edu", "Singapore", "1-838-948-5775");

@@ -1,0 +1,31 @@
+# Project: CRUD
+# Makefile created by Dev-C++ 5.11
+
+CPP      = g++.exe
+CC       = gcc.exe
+WINDRES  = windres.exe
+OBJ      = DBManager.o VentanaPrincipal.o
+LINKOBJ  = DBManager.o VentanaPrincipal.o
+LIBS     = -lwx_mswu_core-3.2 -lwx_baseu-3.2 -lsqlite3 -lcomctl32 -lole32 -luuid -lshlwapi -lversion -mwindows
+INCS     = 
+CXXINCS  = -I"C:/tools/msys64/mingw64/include/wx-3.2" -I"C:/tools/msys64/mingw64/lib/wx/include/msw-unicode-3.2"
+BIN      = CRUD.exe
+CXXFLAGS = $(CXXINCS) 
+CFLAGS   = $(INCS) 
+RM       = rm.exe -f
+
+.PHONY: all all-before all-after clean clean-custom
+
+all: all-before $(BIN) all-after
+
+clean: clean-custom
+	${RM} $(OBJ) $(BIN)
+
+$(BIN): $(OBJ)
+	$(CPP) $(LINKOBJ) -o $(BIN) $(LIBS)
+
+DBManager.o: DBManager.cpp
+	$(CPP) -c DBManager.cpp -o DBManager.o $(CXXFLAGS)
+
+VentanaPrincipal.o: VentanaPrincipal.cpp
+	$(CPP) -c VentanaPrincipal.cpp -o VentanaPrincipal.o $(CXXFLAGS)
